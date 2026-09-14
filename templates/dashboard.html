@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CloudSentry Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background: #f4f4f4; }
+        h1 { color: #222; }
+        .score { font-size: 48px; font-weight: bold; }
+        .score.good { color: green; }
+        .score.warn { color: orange; }
+        .score.bad { color: red; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: white; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background: #333; color: white; }
+        .HIGH { color: red; font-weight: bold; }
+        .MEDIUM { color: orange; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>CloudSentry Security Report</h1>
+    <p>Scan time: {{ report.scan_time }}</p>
+
+    <div class="score {% if report.score >= 80 %}good{% elif report.score >= 50 %}warn{% else %}bad{% endif %}">
+        {{ report.score }}/100
+    </div>
+    <p>{{ report.total_findings }} findings — {{ report.high_severity }} high, {{ report.medium_severity }} medium</p>
+
+    <table>
+        <tr>
+            <th>Severity</th>
+            <th>Type</th>
+            <th>Resource</th>
+            <th>Issue</th>
+        </tr>
+        {% for f in report.findings %}
+        <tr>
+            <td class="{{ f.severity }}">{{ f.severity }}</td>
+            <td>{{ f.type }}</td>
+            <td>{{ f.resource }}</td>
+            <td>{{ f.issue }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
